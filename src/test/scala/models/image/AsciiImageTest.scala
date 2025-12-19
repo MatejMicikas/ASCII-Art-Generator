@@ -22,7 +22,7 @@ class AsciiImageTest extends AnyFunSuite {
     assert(img.asString == "AB\nCD")
   }
 
-  test("fromLines fails when rows have different length") {
+  test("fromLines fails when lines have different length") {
     val ex = intercept[IllegalArgumentException] {
       AsciiImage.fromLines(
         Vector(
@@ -31,7 +31,7 @@ class AsciiImageTest extends AnyFunSuite {
         )
       )
     }
-    assert(ex.getMessage.contains("All rows must have same length"))
+    assert(ex.getMessage.contains("All lines must have same length"))
   }
 
   test("charAt throws exception when coordinates are out of bounds") {
