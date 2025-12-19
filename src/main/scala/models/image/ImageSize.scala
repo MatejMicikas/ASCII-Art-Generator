@@ -1,4 +1,4 @@
-package models
+package models.image
 
 final case class ImageSize(width: Int, height: Int):
   def area: Int = width * height

@@ -1,52 +1,162 @@
-# BI-OOP Semestral Project
+# ASCII Art Generator (Scala)
 
-Select one of the projects bellow and implement it in this repository:
+A command-line application that converts images into ASCII art.  
+The program loads an image (from a file or a random generator), converts it to grayscale, maps pixel intensities to
+ASCII characters, applies optional filters, and exports the result to the console or a file.
 
-## Table Processor
+---
 
-The main goal of the project is to create an application to process tables with formulas. We should be able to load the table, evaluate all formulas found in the table, filter the rows by their values in specified columns, and finally print the result.
+## Image Conversion Process
 
-[Course Page](https://courses.fit.cvut.cz/BI-OOP/projects/table-processor.html)
+The application converts an input image into ASCII art through the following steps:
 
-## ASCIIArt
+1. **Image Source**
+    - Load image from file (`--image PATH`)
+    - Generate a random image (`--image-random`)
 
-The idea of this project is to load images, translate them into ASCII ART images, optionally apply filters, and save them.
+2. **Conversion**
+    - `RgbImage → GreyImage`
+    - `GreyImage → AsciiImage` using an ASCII table
 
-[Course Page](https://courses.fit.cvut.cz/BI-OOP/projects/ASCII-art.html)
+3. **Filters**
+    - **Grey filters** are applied to `GreyImage` (before ASCII conversion)
+    - **ASCII filters** are applied to `AsciiImage` (after ASCII conversion)
 
-## Project Structure
+4. **Output**
+    - Console output
+    - File output
 
-### `project/build.properties`
-Specifies the SBT version
+---
 
-### `project/plugin.sbt`
-Defines the SBT plugins, in our case:
-- Test coverage (`sbt-coverage`)
-- Linter (`Wartremover`)
-- A JAR assembler (`sbt-assembly`, used for testing)
-- A formatter (`Scalafmt`)
+## Requirements
 
-### `build.sbt`
-Configuration file defining project setting, dependencies and build instructions
+- Scala `3.4.2`
+- sbt
 
-### `.gitignore`
-Tells git which files to ignore
+---
 
-### `.gitlab-ci.yml`
-Defines the pipeline for GitLab (see [here](https://courses.fit.cvut.cz/BI-OOP/projects/index.html#gitlab-pipeline))
+## How to Run
 
-### `.scalafmt.conf`
-This defines a style for the formatter, unifying the style of all source files
+### Convert image and print to console
 
-This can be invoked with:
-- `sbt scalafmtAll` from system shell,
-- the command `scalafmtAll` inside the SBT shell,
-- or directly inside of IntelliJ IDEA ([guide here](https://scalameta.org/scalafmt/docs/installation.html#intellij))
+```bash
+sbt "run --image images/joker_face.jpg --output-console""
+```
+
+### Convert image and save to file
+
+```bash
+sbt "run --image images/joker_face.jpg --output-file outputs/output.txt"
+```
+
+### Generate random image (deterministic using seed)
+
+```bash
+sbt "run --image-random --seed 42 --output-console"
+```
+
+---
+
+## Example Commands
+
+Convert an image to ASCII art, apply filters, and print to the console:
+
+```bash
+sbt "run --image images/joker_face.jpg --rotate 90 --scale 0.25 --invert --output-console"
+```
+
+Convert an image and save the result to a file:
+
+```bash
+sbt "run --image images/joker_face.jpg --output-file outputs/output.txt"
+```
+
+Generate a random image using a fixed seed and a predefined ASCII table:
+
+```bash
+sbt "run --image-random --seed 42 --table light --output-console"
+```
+
+## Usage Overview
+
+### Load image
+
+- `--image PATH`
+- `--image-random`
+
+Exactly one image source must be specified.
+
+---
+
+### Random seed (optional)
+
+- `--seed N`
+
+Used only with `--image-random`.
+
+---
+
+### ASCII table (optional, max one)
+
+- `--table bourke | light`
+- `--custom-table STRING`
+
+If no table is specified, a default table is used.
+
+---
+
+### Grey filters (optional)
+
+Applied before ASCII conversion:
+
+- `--invert`
+- `--brightness N`
+- `--font-aspect-ratio X:Y`
+
+---
+
+### ASCII filters (optional)
+
+Applied after ASCII conversion:
+
+- `--rotate DEG`
+
+  Supported values: multiples of 90 (0, 90, 180, 270)
 
 
-### `src/main/scala`
-The Scala source files
+- `--scale FACTOR`
 
-### `src/test/scala`
-The Scala tests
+  Supported values: 0.1, 0.25, 1, 4
 
+
+- `--flip x | y`
+
+### Output (required)
+
+- `--output-console`
+- `--output-file PATH`
+
+At least one output option must be specified.
+
+## Testing
+
+Run all tests with:
+
+```bash
+sbt test
+```
+
+---
+
+## Example Output (Optional)
+
+<div style="display:flex; gap:20px; align-items:flex-start; justify-content: center">
+  <div>
+    <b>Example input image</b><br>
+    <img src="images/joker.jpg" alt="Example input image" width="360" height="360">
+  </div>
+  <div>
+    <b>Example ASCII output</b><br>
+    <img src="images/joker_ascii.png" alt="Example ASCII output" width="360" height="360">
+  </div>
+</div>
